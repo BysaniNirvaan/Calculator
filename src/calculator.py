@@ -5,10 +5,14 @@ Students will extend this with more functions
 
 def add(a, b):
     """Add two numbers together"""
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise TypeError("Both arguments must be numbers")
     return a + b
 
 def subtract(a, b):
     """Subtract b from a"""
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise TypeError("Both arguments must be numbers")
     return a - b
 
 def multiply(a, b):
@@ -16,24 +20,24 @@ def multiply(a, b):
     if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
         raise TypeError("Both arguments must be numbers")
     
-    print(f"Multiplying {a} × {b}")  # Added logging
+    print(f"Multiplying {a} × {b}")  # Optional logging
     result = a * b
     print(f"Result: {result}")
     return result
 
 def divide(a, b):
-    """Divide a by b with enhanced error handling."""
+    """Divide a by b with input validation and error handling."""
     if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
         raise TypeError("Division requires numeric inputs")
     if b == 0:
-        raise ValueError(f"Cannot divide {a} by zero - division by zero is undefined")
+        raise ZeroDivisionError("Cannot divide by zero")  # Correct exception type
     
-    print(f"Dividing {a} ÷ {b}")  # Added logging
+    print(f"Dividing {a} ÷ {b}")  # Optional logging
     result = a / b
     print(f"Result: {result}")
     return result
 
-# TODO: Students will add multiply, divide, power, sqrt functions
+# TODO: Students will add power, sqrt functions
 
 if __name__ == "__main__":
     print("🧮 Calculator Module")
